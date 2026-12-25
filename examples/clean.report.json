@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "pairs": 2,
+    "unmatched_left": 0,
+    "unmatched_right": 0,
+    "total_seconds": 5.0
+  },
+  "details": {
+    "pairs": [
+      {
+        "left": "a",
+        "right": "c",
+        "seconds": 3.0
+      },
+      {
+        "left": "b",
+        "right": "d",
+        "seconds": 2.0
+      }
+    ],
+    "unmatched_left": [],
+    "unmatched_right": []
+  }
+}
