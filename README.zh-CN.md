@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SceneClockAlign · UTC 时间戳一对一最优匹配，最大匹配数优先、总时间差次之" width="100%">
 
-**UTC 时间戳一对一最优匹配，最大匹配数优先、总时间差次之**
+**按时间对齐观测，避免把不同地块的场景配在一起。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+两台传感器以相反顺序观测东西两块区域。直接按全局时间匹配会配错地块。指定 `match_by: "tile"` 后，每个场景只与同一地块的候选配对。
+
+```bash
+python sceneclockalign.py examples/tiles.json --json
+```
+
+[输入](examples/tiles.json) → [完整报告](examples/tiles.report.json)，`PASS`，退出码 `0`。
+
+报告中的 `summary`
+
+```json
+{"pairs":2,"unmatched_left":0,"unmatched_right":0,"total_seconds":7.0,"groups":2}
+```
+
+## 如何阅读分组时间线
+
+指定一个在每条场景记录中都有非空字符串值的字段。工具把带时区的时间统一到 UTC，各组内分别排序，在包含边界的容差内先最大化配对数，再最小化总时间差。每侧总数仍限 500 条。省略 `match_by` 时整侧按一条时间线处理。
+
+东区 `a → d` 相差 1 秒，西区 `b → c` 恰好相差 6 秒。结果先按组名再按时间排序。只出现在一侧的组会保留在 `details.groups` 中并触发复核。相同地块名不能代替地理重叠验证。
 
 ## 为什么用 SceneClockAlign
 
@@ -120,7 +142,7 @@ sceneclockalign [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-匹配只考虑时间，空间重叠需另查。
+在各指定组内按时间匹配，空间重叠需另查。
 
 ## 开发验证
 

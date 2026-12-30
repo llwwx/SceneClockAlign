@@ -1,0 +1,28 @@
+{
+  "left": [
+    {
+      "id": "a",
+      "time": "2024-01-01T08:00:03+08:00",
+      "tile": "east"
+    },
+    {
+      "id": "b",
+      "time": "2024-01-01T00:00:06Z",
+      "tile": "west"
+    }
+  ],
+  "right": [
+    {
+      "id": "c",
+      "time": "2024-01-01T00:00:00Z",
+      "tile": "west"
+    },
+    {
+      "id": "d",
+      "time": "2024-01-01T00:00:04Z",
+      "tile": "east"
+    }
+  ],
+  "tolerance_seconds": 6,
+  "match_by": "tile"
+}

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Maximize one-to-one scene matches, then minimize timestamp distance."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,29 +58,15 @@ PROJECT = "SceneClockAlign"
 TAGLINE = "Maximize one-to-one scene matches, then minimize timestamp distance."
 
 
-def analyze(data, base_dir):
-    from datetime import datetime, timezone
+def _micros(a, b):
+    delta = abs(a - b)
+    return ((delta.days * 86400) + delta.seconds) * 1_000_000 + delta.microseconds
 
-    def parse(k):
-        out = []
-        seen = set()
-        for r in rows(data, k):
-            i = r["id"]
-            d = datetime.fromisoformat(r["time"])
-            if not isinstance(i, str) or not i or i in seen or d.utcoffset() is None:
-                raise ValueError("unique id and explicit timezone required")
-            seen.add(i)
-            out.append((d.astimezone(timezone.utc), i))
-        if len(out) > 500:
-            raise ValueError("500 scene limit")
-        return sorted(out)
 
-    a, b = parse("left"), parse("right")
-    tol = num(data["tolerance_seconds"])
-    if tol < 0:
-        raise ValueError("negative tolerance")
+def _align(a, b, tol):
+    """Optimize cardinality first, then total absolute distance in integer microseconds."""
     n, m = len(a), len(b)
-    dp = [[(0, 0.0)] * (m + 1) for _ in range(n + 1)]
+    dp = [[(0, 0)] * (m + 1) for _ in range(n + 1)]
     prev = [[""] * (m + 1) for _ in range(n + 1)]
     for i in range(n + 1):
         for j in range(m + 1):
@@ -83,8 +76,8 @@ def analyze(data, base_dir):
             if j:
                 choices.append((dp[i][j - 1], "R"))
             if i and j:
-                d = abs((a[i - 1][0] - b[j - 1][0]).total_seconds())
-                if d <= tol:
+                d = _micros(a[i - 1][0], b[j - 1][0])
+                if d / 1_000_000 <= tol:
                     c, v = dp[i - 1][j - 1]
                     choices.append(((c + 1, v - d), "M"))
             if choices:
@@ -100,7 +93,7 @@ def analyze(data, base_dir):
                 {
                     "left": a[i - 1][1],
                     "right": b[j - 1][1],
-                    "seconds": abs((a[i - 1][0] - b[j - 1][0]).total_seconds()),
+                    "seconds": _micros(a[i - 1][0], b[j - 1][0]) / 1_000_000,
                 }
             )
             i -= 1
@@ -111,16 +104,69 @@ def analyze(data, base_dir):
         else:
             ub.append(b[j - 1][1])
             j -= 1
-    return report(
-        not (ua or ub),
-        {
-            "pairs": len(pairs),
-            "unmatched_left": len(ua),
-            "unmatched_right": len(ub),
-            "total_seconds": -dp[n][m][1],
-        },
-        {"pairs": pairs[::-1], "unmatched_left": ua[::-1], "unmatched_right": ub[::-1]},
-    )
+    return pairs[::-1], ua[::-1], ub[::-1], -dp[n][m][1]
+
+
+def _groups(data, side, field):
+    from datetime import datetime, timezone
+
+    entries = rows(data, side)
+    if len(entries) > 500:
+        raise ValueError("500 scene limit")
+    seen = set()
+    grouped = {}
+    for record in entries:
+        key = record["id"]
+        when = datetime.fromisoformat(record["time"])
+        if not isinstance(key, str) or not key or key in seen or when.utcoffset() is None:
+            raise ValueError("unique id and explicit timezone required")
+        seen.add(key)
+        group = record.get(field) if field else ""
+        if field and (not isinstance(group, str) or not group.strip()):
+            raise ValueError(f"missing or invalid {field} on {side} scene {key}")
+        grouped.setdefault(group, []).append((when.astimezone(timezone.utc), key))
+    return grouped
+
+
+def analyze(data, base_dir):
+    field = data.get("match_by")
+    if "match_by" in data and (not isinstance(field, str) or not field.strip()):
+        raise ValueError("match_by must be a field name")
+    a, b = _groups(data, "left", field), _groups(data, "right", field)
+    tol = num(data["tolerance_seconds"])
+    if tol < 0:
+        raise ValueError("negative tolerance")
+    pairs, ua, ub = [], [], []
+    total = 0
+    partitions = []
+    for key in sorted(a.keys() | b.keys()):
+        matched, left, right, distance = _align(sorted(a.get(key, [])), sorted(b.get(key, [])), tol)
+        if field:
+            partitions.append(
+                {
+                    "value": key,
+                    "pairs": len(matched),
+                    "unmatched_left": left,
+                    "unmatched_right": right,
+                }
+            )
+            for pair in matched:
+                pair["group"] = key
+        pairs.extend(matched)
+        ua.extend(left)
+        ub.extend(right)
+        total += distance
+    summary = {
+        "pairs": len(pairs),
+        "unmatched_left": len(ua),
+        "unmatched_right": len(ub),
+        "total_seconds": total / 1_000_000,
+    }
+    details = {"pairs": pairs, "unmatched_left": ua, "unmatched_right": ub}
+    if field:
+        summary["groups"] = len(partitions)
+        details["groups"] = partitions
+    return report(not (ua or ub), summary, details)
 
 
 def main(argv=None):
@@ -134,12 +180,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

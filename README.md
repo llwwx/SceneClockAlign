@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SceneClockAlign · Maximize one-to-one scene matches, then minimize timestamp distance." width="100%">
 
-**Maximize one-to-one scene matches, then minimize timestamp distance.**
+**Align acquisitions by time without mixing scenes from different tiles.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Two sensors visit east and west in opposite order. A global time match would cross tile boundaries. With `match_by: "tile"` each east scene pairs only with east, and likewise for west.
+
+```bash
+python sceneclockalign.py examples/tiles.json --json
+```
+
+[Input](examples/tiles.json) → [Full report](examples/tiles.report.json) · `PASS` · exit `0`.
+
+Reported `summary`
+
+```json
+{"pairs":2,"unmatched_left":0,"unmatched_right":0,"total_seconds":7.0,"groups":2}
+```
+
+## Reading the grouped timeline
+
+Choose a field with a nonblank string value on every scene. The matcher converts offset-aware times to UTC, sorts each group, then maximizes pair count and minimizes total distance within the inclusive tolerance. The 500-scene limit still applies to each entire side. With no `match_by`, the whole list forms one timeline.
+
+The east pair `a → d` is 1 second apart. The west pair `b → c` is exactly 6 seconds apart. Pairs appear in group order, then time order. One-sided groups remain visible in `details.groups` and trigger review. A shared tile name does not verify geographic overlap.
 
 ## Why SceneClockAlign?
 
@@ -120,7 +142,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Pairs only by time, not spatial overlap; chronological noncrossing matching. No timezone guessing.
+Matching uses timestamps within each declared group. Check spatial overlap independently. Every timestamp needs a timezone.
 
 ## Development
 
