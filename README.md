@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="SceneClockAlign · Maximize one-to-one scene matches, then minimize timestamp distance." width="100%">
-
-**Align acquisitions by time without mixing scenes from different tiles.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SceneClockAlign/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="SceneClockAlign · Same tile, different clocks" width="100%">
+
+**Pair time-stamped scenes across sensors within a tolerance while keeping matches inside each tile or other chosen group.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Two sensors visit east and west in opposite order. A global time match would cross tile boundaries. With `match_by: "tile"` each east scene pairs only with east, and likewise for west.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python sceneclockalign.py examples/tiles.json --json
@@ -22,11 +18,20 @@ python sceneclockalign.py examples/tiles.json --json
 
 [Input](examples/tiles.json) → [Full report](examples/tiles.report.json) · `PASS` · exit `0`.
 
+<img src="assets/concept.svg" alt="The east pair is 1 second apart. The west pair is exactly 6 seconds apart and still qualifies at the tolerance boundary." width="100%">
+
+> Normalize each timestamp to UTC, then compare within tiles. This avoids pairing nearby observations from different places.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"pairs":2,"unmatched_left":0,"unmatched_right":0,"total_seconds":7.0,"groups":2}
 ```
+
+</details>
 
 ## Reading the grouped timeline
 
@@ -40,7 +45,9 @@ The east pair `a → d` is 1 second apart. The west pair `b → c` is exactly 6 
 - Two scenes compete for one timestamp.
 - A nearest-first choice loses a pair.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · pairs" width="100%">
+## How it works
+
+Dynamic programming over two sorted UTC sequences finds maximum-cardinality, minimum-total-absolute-time-difference assignments within tolerance; missing acquisitions are explicit.
 
 ## Quick start
 
@@ -58,11 +65,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 sceneclockalign examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SceneClockAlign terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Dynamic programming over two sorted UTC sequences finds maximum-cardinality, minimum-total-absolute-time-difference assignments within tolerance; missing acquisitions are explicit.
+<img src="assets/demo.svg" alt="SceneClockAlign terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -145,6 +148,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Matching uses timestamps within each declared group. Check spatial overlap independently. Every timestamp needs a timezone.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

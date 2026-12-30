@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="SceneClockAlign · UTC 时间戳一对一最优匹配，最大匹配数优先、总时间差次之" width="100%">
-
-**按时间对齐观测，避免把不同地块的场景配在一起。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/SceneClockAlign/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="SceneClockAlign · 两套时钟，同一地块" width="100%">
+
+**按时间容差匹配不同传感器的观测场景，限制同一地块或指定分组内的配对。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 两台传感器以相反顺序观测东西两块区域。直接按全局时间匹配会配错地块。指定 `match_by: "tile"` 后，每个场景只与同一地块的候选配对。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python sceneclockalign.py examples/tiles.json --json
@@ -22,11 +18,20 @@ python sceneclockalign.py examples/tiles.json --json
 
 [输入](examples/tiles.json) → [完整报告](examples/tiles.report.json)，`PASS`，退出码 `0`。
 
+<img src="assets/concept.zh-CN.svg" alt="东区相差 1 秒。西区恰好相差 6 秒，达到容差边界，仍可配对。" width="100%">
+
+> 先将时间统一到 UTC，再按地块比较，避免把时间接近却来自不同地点的观测配在一起。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"pairs":2,"unmatched_left":0,"unmatched_right":0,"total_seconds":7.0,"groups":2}
 ```
+
+</details>
 
 ## 如何阅读分组时间线
 
@@ -40,7 +45,9 @@ python sceneclockalign.py examples/tiles.json --json
 - 两个场景争用同一时间点。
 - 贪心最近邻损失配对。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · pairs" width="100%">
+## 工作原理
+
+left 和 right 每侧最多 500 条，包含 id 与带时区的 ISO 时间。统一为 UTC，在非负 tolerance_seconds 内先最大化配对数，再最小化总时间差。
 
 ## 快速开始
 
@@ -58,11 +65,7 @@ sceneclockalign examples/clean.json --json
 sceneclockalign examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="SceneClockAlign 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-left 和 right 每侧最多 500 条，包含 id 与带时区的 ISO 时间。统一为 UTC，在非负 tolerance_seconds 内先最大化配对数，再最小化总时间差。
+<img src="assets/demo.zh-CN.svg" alt="SceneClockAlign 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -145,6 +148,8 @@ sceneclockalign [-h] [--version] [--json] input
 在各指定组内按时间匹配，空间重叠需另查。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

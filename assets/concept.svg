@@ -1,38 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>SceneClockAlign · Clock offsets mask a match.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Clock offsets mask a match.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pairs</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmatched_left</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmatched_right</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pairs</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="198.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmatched_left</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmatched_right</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Same tile, different clocks</title>
+<desc id="desc">The east pair is 1 second apart. The west pair is exactly 6 seconds apart and still qualifies at the tolerance boundary.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#0c2433" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#f4f3dd" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >Group by tile before matching time</text>
+<text x="1156.0" y="54.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >2024-01-01  /  UTC</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#3d4f57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M218.00 150.00 L218.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="218.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:00</text>
+<path d="M347.00 150.00 L347.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="347.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:01</text>
+<path d="M476.00 150.00 L476.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="476.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:02</text>
+<path d="M605.00 150.00 L605.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="605.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:03</text>
+<path d="M734.00 150.00 L734.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="734.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:04</text>
+<path d="M863.00 150.00 L863.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="863.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:05</text>
+<path d="M992.00 150.00 L992.00 341.00" fill="none" stroke="#3d4f57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="992.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >:06</text>
+<text x="45.0" y="130.0" fill="#bcc1b4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >00:00</text>
+<text x="45.0" y="207.0" fill="#f4f3dd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >east</text>
+<path d="M605.00 198.00 L734.00 198.00" fill="none" stroke="#8be8cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="605.00" cy="198.00" r="23.00" fill="#8be8cc" stroke="none" stroke-width="1" />
+<text x="605.0" y="206.0" fill="#0c2433" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >a</text>
+<circle cx="734.00" cy="198.00" r="23.00" fill="#8be8cc" stroke="none" stroke-width="1" />
+<text x="734.0" y="206.0" fill="#0c2433" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >d</text>
+<text x="1151.0" y="206.0" fill="#8be8cc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="670" text-anchor="end" letter-spacing="0" xml:space="preserve" >1 s</text>
+<text x="45.0" y="307.0" fill="#f4f3dd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >west</text>
+<path d="M992.00 298.00 L218.00 298.00" fill="none" stroke="#feb751" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="992.00" cy="298.00" r="23.00" fill="#feb751" stroke="none" stroke-width="1" />
+<text x="992.0" y="306.0" fill="#0c2433" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >b</text>
+<circle cx="218.00" cy="298.00" r="23.00" fill="#feb751" stroke="none" stroke-width="1" />
+<text x="218.0" y="306.0" fill="#0c2433" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >c</text>
+<text x="1151.0" y="306.0" fill="#feb751" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="670" text-anchor="end" letter-spacing="0" xml:space="preserve" >6 s</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#f4f3dd" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#0c2433" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Two pairs, no unmatched scenes</text>
+<text x="1154.0" y="413.0" fill="#0c2433" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >tolerance   ±6 s</text>
 </svg>
